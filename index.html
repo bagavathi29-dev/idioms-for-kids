@@ -1,790 +1,658 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>100 Idioms & Phrases for Kids 🌟</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="theme-color" content="#5c2d91"/>
+<title>Idioms for Kids 🌟</title>
+<link rel="manifest" href="manifest.json"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --purple:#5c2d91;--purple2:#7c3aed;--pale:#ede9fe;
+  --pink:#f472b6;--yellow:#fef9c3;--yb:#fbbf24;
+  --grad:linear-gradient(135deg,#ffecd2 0%,#fcb69f 45%,#a1c4fd 100%);
+  --card:rgba(255,255,255,0.96);--sh:0 4px 20px rgba(92,45,145,.13);
+}
+body{font-family:'Nunito',sans-serif;background:var(--grad);min-height:100vh;overflow-x:hidden}
 
-    :root {
-      --purple: #5c2d91;
-      --purple-light: #6b21a8;
-      --purple-pale: #ede9fe;
-      --yellow-bg: #fef9c3;
-      --yellow-border: #fbbf24;
-      --yellow-label: #b45309;
-    }
+/* HEADER */
+header{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.5);backdrop-filter:blur(10px);border-bottom:2px solid rgba(255,255,255,.7);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Fredoka One',cursive;font-size:1.3rem;color:var(--purple);cursor:pointer;user-select:none}
+.logo span{color:var(--pink)}
+.streak-chip{display:flex;align-items:center;gap:5px;background:white;border-radius:50px;padding:5px 14px;font-weight:800;font-size:.85rem;color:var(--purple);box-shadow:2px 2px 0 rgba(0,0,0,.08)}
 
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #a1c4fd 100%);
-      min-height: 100vh;
-      padding: 0;
-    }
+/* VIEWS */
+.view{display:none;padding:20px 16px 80px;max-width:680px;margin:0 auto}
+.view.active{display:block}
 
-    /* ── HEADER ── */
-    header {
-      background: rgba(255,255,255,0.45);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid rgba(255,255,255,0.6);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .logo {
-      font-family: 'Fredoka One', cursive;
-      font-size: 1.4rem;
-      color: var(--purple);
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .logo span { color: #f472b6; }
-    .header-info {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--purple-light);
-    }
+/* ─── HOME ─── */
+.home-hero{text-align:center;margin-bottom:24px}
+.home-hero h1{font-family:'Fredoka One',cursive;font-size:clamp(1.7rem,5vw,2.4rem);color:var(--purple);text-shadow:2px 2px 0 #f9a8d4;margin-bottom:6px}
+.home-hero p{color:#6b21a8;font-weight:700;font-size:.95rem}
+.prog-strip{background:rgba(255,255,255,.5);border-radius:12px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.pb-wrap{flex:1;background:rgba(255,255,255,.6);border-radius:50px;height:10px;overflow:hidden}
+.pb-fill{height:100%;background:linear-gradient(90deg,#a78bfa,#f472b6);border-radius:50px;transition:width .5s}
+.pb-label{font-weight:800;font-size:.85rem;color:var(--purple);white-space:nowrap}
+.badges-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.badge-chip{background:white;border-radius:50px;padding:6px 14px;font-size:.82rem;font-weight:800;color:var(--purple);box-shadow:2px 2px 0 rgba(0,0,0,.08);display:flex;align-items:center;gap:5px}
+.badge-chip.dim{opacity:.3;filter:grayscale(1)}
+.weeks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:13px}
+.wk{background:var(--card);border-radius:16px;padding:15px 10px;cursor:pointer;box-shadow:var(--sh);border-top:5px solid #a78bfa;transition:transform .18s,box-shadow .18s;position:relative;text-align:center;user-select:none}
+.wk:hover:not(.locked){transform:translateY(-4px);box-shadow:0 8px 24px rgba(92,45,145,.18)}
+.wk.locked{cursor:default;opacity:.5;filter:grayscale(.3)}
+.wk.done{border-top-color:#4ade80}
+.wk-num{font-family:'Fredoka One',cursive;font-size:1rem;color:var(--purple)}
+.wk-em{font-size:1.5rem;margin:4px 0}
+.wk-range{font-size:.68rem;font-weight:700;color:#9333ea}
+.wk-tag{font-size:.7rem;font-weight:800;margin-top:6px;border-radius:50px;padding:3px 10px;display:inline-block}
+.t-lock{background:#f3f4f6;color:#9ca3af}
+.t-open{background:#ede9fe;color:#7c3aed}
+.t-done{background:#dcfce7;color:#16a34a}
+.wk-lock-icon{position:absolute;top:7px;right:9px;font-size:.95rem}
 
-    /* ── MAIN WRAPPER ── */
-    main { padding: 32px 20px 60px; max-width: 860px; margin: 0 auto; }
+/* ─── WEEK VIEW ─── */
+.back-btn{background:white;border:none;border-radius:50px;padding:8px 18px;font-family:'Fredoka One',cursive;font-size:.9rem;color:var(--purple);cursor:pointer;box-shadow:2px 2px 0 rgba(0,0,0,.1);margin-bottom:18px;transition:transform .15s;display:inline-block}
+.back-btn:hover{transform:scale(1.04)}
+.sec-hdr{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--purple);margin-bottom:4px}
+.mode-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.mode-btn{flex:1;min-width:110px;border:none;border-radius:14px;padding:13px 10px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;box-shadow:3px 3px 0 rgba(0,0,0,.1);transition:transform .15s}
+.mode-btn:hover:not(:disabled){transform:translateY(-2px)}
+.mb-read{background:#ede9fe;color:#5c2d91}
+.mb-flash{background:#fef3c7;color:#92400e}
+.mb-quiz{background:#dcfce7;color:#166534}
+.mode-btn:disabled{opacity:.4;cursor:default;transform:none!important}
+.week-preview-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.7);border-radius:12px;margin-bottom:8px;font-weight:700;color:#1e1b4b;font-size:.9rem}
 
-    /* ── HOME PAGE ── */
-    #home-view h1 {
-      font-family: 'Fredoka One', cursive;
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      color: var(--purple);
-      text-align: center;
-      text-shadow: 3px 3px 0 #f9a8d4;
-      margin-bottom: 6px;
-    }
-    #home-view .tagline {
-      text-align: center;
-      font-size: 1rem;
-      color: var(--purple-light);
-      font-weight: 700;
-      margin-bottom: 36px;
-    }
-    .page-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 16px;
-    }
-    .page-btn {
-      background: white;
-      border: none;
-      border-radius: 16px;
-      padding: 18px 10px;
-      cursor: pointer;
-      box-shadow: 4px 4px 0 rgba(0,0,0,0.10);
-      transition: transform 0.18s, box-shadow 0.18s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-    .page-btn:hover { transform: translateY(-4px); box-shadow: 6px 8px 0 rgba(0,0,0,0.12); }
-    .page-btn .pg-num {
-      font-family: 'Fredoka One', cursive;
-      font-size: 1.15rem;
-      color: var(--purple);
-    }
-    .page-btn .pg-range {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #9333ea;
-    }
-    .page-btn .pg-dots {
-      display: flex;
-      gap: 4px;
-      margin-top: 6px;
-    }
-    .pg-emoji {
-      font-size: 1rem;
-      margin-top: 6px;
-      letter-spacing: 1px;
-    }
+/* ─── WORKBOOK READ VIEW ─── */
+.wb-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:8px}
+.wb-arrow{background:white;border:none;border-radius:50px;padding:9px 18px;font-family:'Fredoka One',cursive;font-size:1rem;color:var(--purple);cursor:pointer;box-shadow:2px 2px 0 rgba(0,0,0,.1);transition:transform .15s}
+.wb-arrow:hover:not(:disabled){transform:scale(1.05)}
+.wb-arrow:disabled{opacity:.3;cursor:default}
+.wb-counter{font-family:'Fredoka One',cursive;color:var(--purple);font-size:.95rem;white-space:nowrap}
 
-    /* ── PAGE VIEW ── */
-    #page-view { display: none; }
+/* Workbook page */
+.wb-page{animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-    .page-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .page-header h2 {
-      font-family: 'Fredoka One', cursive;
-      font-size: 1.6rem;
-      color: var(--purple);
-    }
-    .page-header p {
-      font-size: 0.9rem;
-      color: var(--purple-light);
-      font-weight: 700;
-      margin-top: 2px;
-    }
+/* Title banner */
+.wb-title-banner{border-radius:20px 20px 0 0;padding:18px 20px 14px;text-align:center;position:relative;overflow:hidden}
+.wb-title-deco{position:absolute;inset:0;opacity:.15;background:repeating-linear-gradient(45deg,#fff 0,#fff 2px,transparent 2px,transparent 12px)}
+.wb-idiom-num{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;opacity:.8;margin-bottom:4px;position:relative}
+.wb-idiom-title{font-family:'Fredoka One',cursive;font-size:clamp(1.5rem,5vw,2rem);line-height:1.15;position:relative;text-shadow:2px 2px 0 rgba(0,0,0,.1)}
 
-    /* ── IDIOM CARDS ── */
-    .cards-list { display: flex; flex-direction: column; gap: 18px; }
+/* Scene illustration */
+.wb-scene{background:linear-gradient(160deg,#e0f2fe,#dbeafe,#ede9fe);min-height:180px;display:flex;align-items:center;justify-content:center;gap:0;position:relative;overflow:hidden;padding:16px}
+.wb-scene-inner{display:flex;align-items:flex-end;justify-content:center;gap:10px;flex-wrap:wrap;width:100%}
+.scene-char{font-size:3.5rem;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
+.scene-char.big{font-size:5rem}
+.scene-char.small{font-size:2.2rem}
+.scene-bubble{background:white;border-radius:16px;border:2px solid #c7d2fe;padding:8px 14px;font-size:.82rem;font-weight:700;color:#1e1b4b;max-width:180px;text-align:center;box-shadow:2px 2px 0 rgba(0,0,0,.08);line-height:1.4}
+.scene-bubble::after{content:'';display:block;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid white;margin:-1px auto 0}
 
-    .card {
-      background: white;
-      border-radius: 20px;
-      padding: 20px 22px;
-      box-shadow: 5px 5px 0 rgba(0,0,0,0.09);
-      border-left: 8px solid #a78bfa;
-      animation: fadeUp 0.35s ease both;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+/* Sections */
+.wb-section{padding:16px 20px;border-bottom:2px solid rgba(255,255,255,.4)}
+.wb-section:last-child{border-bottom:none;border-radius:0 0 20px 20px}
+.ws-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.ws-text{font-size:.95rem;color:#1e1b4b;line-height:1.6;font-weight:600}
+.wb-meaning{background:#dbeafe}
+.wb-example{background:var(--yellow)}
+.wb-example .ws-label{color:#b45309}
+.wb-example .ws-text{font-style:italic;color:#374151}
+.wb-story{background:#fdf4ff}
+.wb-story .ws-label{color:#7e22ce}
+.wb-story .ws-text{font-weight:400;font-size:.92rem;color:#374151;font-style:normal;line-height:1.7}
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-    .card-badge {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.7rem;
-      flex-shrink: 0;
-      background: rgba(255,255,255,0.6);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-    }
-    .card-title-wrap {}
-    .card-num {
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--purple-pale);
-      color: #6d28d9;
-      border-radius: 50px;
-      padding: 2px 10px;
-      display: inline-block;
-      margin-bottom: 3px;
-    }
-    .card-title {
-      font-family: 'Fredoka One', cursive;
-      font-size: 1.25rem;
-      color: #1e1b4b;
-      line-height: 1.2;
-    }
+/* Practice */
+.wb-practice{background:#f0fdf4;padding:16px 20px;border-radius:0 0 20px 20px}
+.wb-practice .ws-label{color:#166534}
+.pq-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.pq-item{background:white;border-radius:12px;padding:12px 14px;font-size:.88rem;font-weight:700;color:#1e1b4b;border-left:4px solid #86efac;line-height:1.5}
+.pq-item.mc{border-left-color:#a78bfa}
+.pq-mc-title{margin-bottom:8px}
+.mc-opt{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:.85rem;font-weight:600;color:#374151}
+.mc-opt .ico{font-size:1rem;flex-shrink:0;margin-top:1px}
+.mc-opt.correct{color:#166534;font-weight:800}
+.mc-opt.wrong{color:#9ca3af;text-decoration:line-through}
 
-    .section-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #9333ea;
-      margin: 10px 0 3px;
-    }
-    .meaning-text {
-      font-size: 0.95rem;
-      color: #374151;
-      line-height: 1.55;
-    }
+/* Simple card (idioms 11-100) */
+.simple-card{background:var(--card);border-radius:20px;padding:0;box-shadow:var(--sh);overflow:hidden;margin-bottom:0}
 
-    .example-box {
-      margin-top: 12px;
-      background: var(--yellow-bg);
-      border-radius: 12px;
-      padding: 11px 14px;
-      border-left: 4px solid var(--yellow-border);
-    }
-    .example-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--yellow-label);
-      margin-bottom: 4px;
-    }
-    .example-text {
-      font-size: 0.93rem;
-      color: #1f2937;
-      font-style: italic;
-      line-height: 1.55;
-    }
+/* ─── FLASHCARD ─── */
+.flash-wrap{perspective:1000px;margin-bottom:20px;min-height:270px}
+.flash-card{width:100%;height:270px;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer}
+.flash-card.flipped{transform:rotateY(180deg)}
+.fl-front,.fl-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;box-shadow:var(--sh)}
+.fl-front{background:var(--card)}
+.fl-back{background:linear-gradient(135deg,#ede9fe,#fce7f3);transform:rotateY(180deg)}
+.fl-emoji{font-size:3.2rem;margin-bottom:12px}
+.fl-title{font-family:'Fredoka One',cursive;font-size:1.45rem;color:var(--purple);text-align:center;line-height:1.2}
+.fl-hint{font-size:.76rem;font-weight:700;color:#9ca3af;margin-top:10px}
+.fl-meaning{font-size:.97rem;color:#374151;text-align:center;line-height:1.6;margin-bottom:12px;font-weight:600}
+.fl-example{font-size:.86rem;font-style:italic;color:#6b21a8;text-align:center;background:var(--yellow);border-radius:10px;padding:10px 12px;border-left:4px solid var(--yb);width:100%}
+.flash-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.fl-arrow{background:white;border:none;border-radius:50px;padding:9px 18px;font-family:'Fredoka One',cursive;font-size:.95rem;color:var(--purple);cursor:pointer;box-shadow:2px 2px 0 rgba(0,0,0,.1);transition:transform .15s}
+.fl-arrow:hover:not(:disabled){transform:scale(1.05)}
+.fl-arrow:disabled{opacity:.3;cursor:default}
+.fl-dots{display:flex;gap:6px;align-items:center}
+.fl-dot{width:9px;height:9px;border-radius:50%;background:#d1d5db;transition:background .2s}
+.fl-dot.on{background:var(--purple)}
 
-    /* ── NAVIGATION ── */
-    .nav-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 32px;
-      gap: 12px;
-    }
-    .nav-btn {
-      font-family: 'Fredoka One', cursive;
-      font-size: 0.95rem;
-      background: white;
-      color: var(--purple);
-      border: none;
-      padding: 11px 24px;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 3px 3px 0 rgba(0,0,0,0.12);
-      transition: transform 0.15s;
-    }
-    .nav-btn:hover:not(:disabled) { transform: scale(1.05); }
-    .nav-btn:disabled { opacity: 0.3; cursor: default; }
-    .nav-btn.home-btn {
-      background: var(--purple);
-      color: white;
-    }
-    .page-counter {
-      font-family: 'Fredoka One', cursive;
-      color: var(--purple);
-      font-size: 0.95rem;
-    }
+/* ─── QUIZ ─── */
+.qprog{display:flex;gap:6px;margin-bottom:20px}
+.qpd{flex:1;height:6px;border-radius:50px;background:#d1d5db;transition:background .3s}
+.qpd.ok{background:#4ade80}.qpd.no{background:#f87171}.qpd.cur{background:var(--purple2)}
+.q-card{background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--sh);margin-bottom:14px}
+.q-num{font-size:.73rem;font-weight:800;color:#9333ea;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.q-emoji{font-size:2.4rem;text-align:center;margin-bottom:10px}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.05rem;color:#1e1b4b;margin-bottom:16px;line-height:1.4;white-space:pre-wrap}
+.q-opts{display:flex;flex-direction:column;gap:9px}
+.q-opt{background:#f9fafb;border:2px solid #e5e7eb;border-radius:13px;padding:12px 15px;cursor:pointer;font-size:.91rem;font-weight:700;color:#374151;text-align:left;transition:all .14s;font-family:'Nunito',sans-serif}
+.q-opt:hover:not(:disabled){background:var(--pale);border-color:#a78bfa;color:var(--purple)}
+.q-opt.cor{background:#dcfce7!important;border-color:#4ade80!important;color:#166534!important}
+.q-opt.wrg{background:#fee2e2!important;border-color:#f87171!important;color:#991b1b!important}
+.q-opt:disabled{cursor:default}
+.q-fb{border-radius:13px;padding:13px 16px;margin-bottom:13px;font-weight:800;font-size:.92rem;display:none}
+.q-fb.show{display:block}
+.fb-ok{background:#dcfce7;color:#166534}.fb-no{background:#fee2e2;color:#991b1b}
+.nxt-btn{width:100%;background:var(--purple);color:white;border:none;border-radius:50px;padding:13px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;box-shadow:3px 3px 0 rgba(92,45,145,.3);transition:transform .15s;display:none}
+.nxt-btn.show{display:block}
+.nxt-btn:hover{transform:scale(1.02)}
 
-    /* ── PROGRESS BAR ── */
-    .progress-wrap {
-      background: rgba(255,255,255,0.4);
-      border-radius: 8px;
-      height: 6px;
-      margin-bottom: 24px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #a78bfa, #f472b6);
-      border-radius: 8px;
-      transition: width 0.4s ease;
-    }
+/* ─── RESULT ─── */
+.res-card{background:var(--card);border-radius:24px;padding:30px 22px;box-shadow:var(--sh);text-align:center}
+.res-em{font-size:4rem;display:block;margin-bottom:12px;animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.res-title{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--purple);margin-bottom:4px}
+.res-score{font-size:1.05rem;font-weight:800;color:#6b21a8;margin-bottom:18px}
+.res-msg{font-size:.93rem;color:#374151;margin-bottom:22px;line-height:1.6}
+.unlock-box{background:linear-gradient(135deg,#ede9fe,#fce7f3);border-radius:15px;padding:15px;margin-bottom:14px;border:2px solid #a78bfa}
+.ub-t{font-family:'Fredoka One',cursive;font-size:1.05rem;color:var(--purple);margin-bottom:3px}
+.ub-s{font-size:.83rem;color:#6b21a8;font-weight:700}
+.badge-box{background:linear-gradient(135deg,#fef9c3,#fde68a);border-radius:15px;padding:15px;margin-bottom:14px;border:2px solid var(--yb);animation:glow 1s ease infinite alternate}
+@keyframes glow{from{box-shadow:0 0 8px #fbbf24}to{box-shadow:0 0 20px #f59e0b}}
+.bb-em{font-size:2.4rem}.bb-n{font-family:'Fredoka One',cursive;font-size:1.05rem;color:#92400e;margin-top:3px}
+.res-btns{display:flex;flex-direction:column;gap:9px;margin-top:2px}
+.rb{border:none;border-radius:50px;padding:12px 18px;font-family:'Fredoka One',cursive;font-size:.97rem;cursor:pointer;transition:transform .15s}
+.rb:hover{transform:scale(1.02)}
+.rb-pri{background:var(--purple);color:white;box-shadow:3px 3px 0 rgba(92,45,145,.3)}
+.rb-sec{background:white;color:var(--purple);box-shadow:2px 2px 0 rgba(0,0,0,.1)}
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 0.85rem;
-      color: var(--purple-light);
-      font-weight: 700;
-    }
-  </style>
+/* Confetti */
+.cp{position:fixed;pointer-events:none;z-index:999;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+@media(max-width:420px){.mode-btns{flex-direction:column}.weeks-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
 
 <header>
-  <div class="logo" onclick="showHome()">🌟 Idioms <span>&amp;</span> Phrases</div>
-  <div class="header-info">100 idioms · for kids 📚</div>
+  <div class="logo" onclick="goHome()">🌟 Idioms <span>&</span> Phrases</div>
+  <div class="streak-chip">🔥 <span id="sv">0</span> streak</div>
 </header>
 
-<main>
-  <!-- HOME VIEW -->
-  <div id="home-view">
-    <h1>100 Idioms &amp; Phrases<br>for Kids! 🎉</h1>
-    <p class="tagline">20 pages · 5 idioms each · funny examples for every one 😄</p>
-    <div class="page-grid" id="page-grid"></div>
+<!-- HOME -->
+<div class="view active" id="view-home">
+  <div class="home-hero">
+    <h1>100 Idioms for Kids! 🎉</h1>
+    <p>Score 100% on the quiz to unlock the next week! 🔓</p>
   </div>
+  <div class="prog-strip">
+    <div class="pb-wrap"><div class="pb-fill" id="pb" style="width:0%"></div></div>
+    <div class="pb-label" id="pbl">0 / 20 done</div>
+  </div>
+  <div class="badges-row" id="brow"></div>
+  <div class="weeks-grid" id="wgrid"></div>
+</div>
 
-  <!-- PAGE VIEW -->
-  <div id="page-view">
-    <div class="progress-wrap">
-      <div class="progress-fill" id="progress-fill"></div>
-    </div>
-    <div class="page-header">
-      <h2 id="page-title"></h2>
-      <p id="page-subtitle"></p>
-    </div>
-    <div class="cards-list" id="cards-list"></div>
-    <div class="nav-row">
-      <button class="nav-btn" id="btn-prev" onclick="changePage(-1)">← Previous</button>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
-        <span class="page-counter" id="page-counter"></span>
-        <button class="nav-btn home-btn" onclick="showHome()">🏠 All Pages</button>
+<!-- WEEK -->
+<div class="view" id="view-week">
+  <button class="back-btn" onclick="goHome()">← All Weeks</button>
+  <div class="sec-hdr" id="wk-title">Week 1</div>
+  <p style="color:#6b21a8;font-weight:700;font-size:.88rem;margin-bottom:18px" id="wk-range"></p>
+  <div class="mode-btns">
+    <button class="mode-btn mb-read" onclick="startRead()">📖 Workbook</button>
+    <button class="mode-btn mb-flash" onclick="startFlash()">🃏 Flashcards</button>
+    <button class="mode-btn mb-quiz" id="qbtn" onclick="startQuiz()">✏️ Take Quiz</button>
+  </div>
+  <div id="wkprev"></div>
+</div>
+
+<!-- WORKBOOK READ -->
+<div class="view" id="view-read">
+  <button class="back-btn" id="rb-back">← Back</button>
+  <div class="wb-nav">
+    <button class="wb-arrow" id="wb-prev" onclick="wbMove(-1)">← Prev</button>
+    <span class="wb-counter" id="wb-ctr"></span>
+    <button class="wb-arrow" id="wb-next" onclick="wbMove(1)">Next →</button>
+  </div>
+  <div id="wb-page-wrap"></div>
+</div>
+
+<!-- FLASHCARD -->
+<div class="view" id="view-flash">
+  <button class="back-btn" id="fl-back">← Back</button>
+  <div class="sec-hdr">🃏 Flashcards</div>
+  <p style="color:#6b21a8;font-weight:700;font-size:.85rem;margin-bottom:14px">Tap the card to flip it! ✨</p>
+  <div class="flash-nav">
+    <button class="fl-arrow" id="fla-prev" onclick="flMove(-1)">←</button>
+    <div class="fl-dots" id="fldots"></div>
+    <button class="fl-arrow" id="fla-next" onclick="flMove(1)">→</button>
+  </div>
+  <div class="flash-wrap">
+    <div class="flash-card" id="flcard" onclick="flipCard()">
+      <div class="fl-front">
+        <div class="fl-emoji" id="flem">🐝</div>
+        <div class="fl-title" id="fltit"></div>
+        <div class="fl-hint">Tap to see the meaning ✨</div>
       </div>
-      <button class="nav-btn" id="btn-next" onclick="changePage(1)">Next →</button>
+      <div class="fl-back">
+        <div class="fl-meaning" id="flmean"></div>
+        <div class="fl-example" id="flex"></div>
+      </div>
     </div>
   </div>
-</main>
+</div>
 
-<footer>🦋 Keep learning — every big word started as a small one! 🦋</footer>
+<!-- QUIZ -->
+<div class="view" id="view-quiz">
+  <button class="back-btn" id="qz-back">← Back</button>
+  <div class="sec-hdr">✏️ Quiz Time!</div>
+  <p style="color:#6b21a8;font-weight:700;font-size:.85rem;margin-bottom:14px">Get all 5 right to unlock the next week! 🔓</p>
+  <div class="qprog" id="qprog"></div>
+  <div class="q-card">
+    <div class="q-num" id="qnum">Question 1 of 5</div>
+    <div class="q-emoji" id="qem"></div>
+    <div class="q-text" id="qtxt"></div>
+    <div class="q-opts" id="qopts"></div>
+  </div>
+  <div class="q-fb" id="qfb"></div>
+  <button class="nxt-btn" id="nxtbtn" onclick="nextQ()">Next →</button>
+</div>
+
+<!-- RESULT -->
+<div class="view" id="view-result">
+  <div class="res-card">
+    <span class="res-em" id="rem">🎉</span>
+    <div class="res-title" id="rtit"></div>
+    <div class="res-score" id="rsco"></div>
+    <div class="res-msg" id="rmsg"></div>
+    <div id="runlock"></div>
+    <div id="rbadge"></div>
+    <div class="res-btns" id="rbtns"></div>
+  </div>
+</div>
 
 <script>
-// ── DATA ────────────────────────────────────────────────────────────────────
-const IDIOMS = [
-  // Page 1
-  ["Busy as a bee",
-   "To be very busy and working hard all the time.",
-   "Mom was busy as a bee making 47 sandwiches for the school trip — she accidentally made three for the dog too. 🥪"],
-  ["It's raining cats and dogs",
-   "It is raining very, very heavily.",
-   "It was raining cats and dogs, so Jake wore his pool float to school. His teacher was NOT impressed."],
-  ["Bite off more than you can chew",
-   "To try to do something that is too big or difficult for you.",
-   "Emma bit off more than she could chew when she promised to bake 200 cookies AND win the spelling bee on the same day. Her oven cried."],
-  ["Hit the nail on the head",
-   "To be exactly right about something.",
-   "When Tom said 'I think the dog ate my homework,' he hit the nail on the head — they found the chewed-up sheet in the dog's bed."],
-  ["Don't put all your eggs in one basket",
-   "Don't depend on just one plan — always have a backup!",
-   "Jake asked only one friend to his birthday party. That friend was sick and the whole pizza went to his little sister."],
-  // Page 2
-  ["Spill the beans",
-   "To accidentally reveal a secret.",
-   "Lucy spilled the beans about the surprise party when she said 'Happy Birthday!' to Grandma two days early. Grandma's face said it all."],
-  ["Every cloud has a silver lining",
-   "Even bad situations have something good in them.",
-   "Sam broke his arm — but his classmates drew 57 drawings on his cast, including a T-Rex riding a unicycle."],
-  ["A fish out of water",
-   "Someone who feels uncomfortable or awkward in a new situation.",
-   "At ballet class, Leo kept doing karate kicks instead of pirouettes. The teacher gave him a gold star for effort anyway."],
-  ["Piece of cake",
-   "Something that is very easy to do.",
-   "Mia said the science test was a piece of cake. The rest of us had been studying for a week. We still don't know how she does it."],
-  ["Let the cat out of the bag",
-   "To accidentally reveal information that was meant to be kept secret.",
-   "Dad let the cat out of the bag when he yelled 'Hide! The SURPRISE GUEST is here!' before Grandpa even rang the doorbell."],
-  // Page 3
-  ["Break a leg",
-   "Good luck! (used especially before a performance).",
-   "Before the school play, Mrs. Lee told everyone to break a leg. Tim took it literally and hopped on one foot the whole time."],
-  ["Cost an arm and a leg",
-   "To be very expensive.",
-   "Those new sneakers cost an arm and a leg — Dad said he'd need to sell the couch, the TV, and possibly the hamster."],
-  ["Under the weather",
-   "To feel sick or not well.",
-   "Zoe felt under the weather on PE day. Funny how she always feels better right at lunchtime."],
-  ["Hit the sack",
-   "To go to bed and sleep.",
-   "After eating an entire birthday cake by himself, Jake hit the sack at 6 PM and slept until Tuesday."],
-  ["Once in a blue moon",
-   "Something that happens very rarely.",
-   "Ben cleans his room once in a blue moon — scientists are still waiting for it to happen a second time."],
-  // Page 4
-  ["Bite the bullet",
-   "To do something unpleasant but necessary.",
-   "Max had to bite the bullet and eat the broccoli. He swallowed it whole like a baby shark."],
-  ["Beat around the bush",
-   "To avoid saying something directly.",
-   "When asked if he fed the fish, Tom beat around the bush for ten minutes. Spoiler: he had not fed the fish."],
-  ["Kill two birds with one stone",
-   "To solve two problems with one action.",
-   "By wearing her costume to school on the way to the party, Lily killed two birds with one stone — and confused every driver on the road."],
-  ["The ball is in your court",
-   "It is your turn to take action or make a decision.",
-   "Dad said the ball was in my court about getting a dog. I brought him 17 pamphlets, a collar, and a PowerPoint presentation."],
-  ["Jump on the bandwagon",
-   "To join a trend or activity because everyone else is doing it.",
-   "When fidget spinners came out, everyone jumped on the bandwagon — including the principal, who spun one during assembly."],
-  // Page 5
-  ["Barking up the wrong tree",
-   "To make the wrong choice or look in the wrong place for something.",
-   "The detective suspected the goldfish of stealing the cookies. He was barking up the wrong tree — it was definitely the dog."],
-  ["Cut corners",
-   "To do something the easy way, skipping important steps.",
-   "Jake cut corners on his volcano project and used ketchup instead of fake lava. It was delicious but the teacher gave him a C."],
-  ["The best of both worlds",
-   "To enjoy two different advantages at the same time.",
-   "Having a pet that's half cat, half dog would be the best of both worlds — until it meowed AND barked at 3 AM."],
-  ["Speak of the devil",
-   "Said when someone appears right after you were talking about them.",
-   "'Speak of the devil!' said Mom — right as I walked in covered in mud, two seconds after she said I was so well-behaved."],
-  ["See eye to eye",
-   "To agree with someone.",
-   "Tom and his sister never see eye to eye on pizza toppings. One says pineapple, one says never. It's been three years."],
-  // Page 6
-  ["Once bitten, twice shy",
-   "After a bad experience, you are more careful next time.",
-   "After sitting on a cactus at the science fair, Maya was once bitten twice shy — she checked every chair for three months."],
-  ["On the fence",
-   "To be unsure or undecided about something.",
-   "Jake was on the fence about joining the chess club — until he saw they got free cookies at every meeting."],
-  ["Going bananas",
-   "To go crazy or become very excited or upset.",
-   "The class went bananas when the teacher said there was no homework for a whole week. Two kids actually fainted."],
-  ["A blessing in disguise",
-   "Something that seems bad at first but turns out to be good.",
-   "Missing the bus was a blessing in disguise — Ella found a five-dollar bill, a puppy, and a half-eaten sandwich. She kept two of those things."],
-  ["Better late than never",
-   "It is better to do something late than not do it at all.",
-   "Grandpa finally learned to use emojis at age 75. Better late than never — he now sends 40 a day."],
-  // Page 7
-  ["Hang in there",
-   "To keep trying and not give up.",
-   "Coach told the team to hang in there during the game. They were losing 12–0. Final score: 15–0. Still proud."],
-  ["Get out of hand",
-   "To become difficult to control.",
-   "The pillow fight got out of hand when someone brought a sleeping bag full of feathers. The teacher is still finding them in her hair."],
-  ["Give someone the cold shoulder",
-   "To ignore someone on purpose.",
-   "After the glitter incident, Sam gave everyone the cold shoulder for a week. The classroom still sparkles."],
-  ["Back to the drawing board",
-   "To start something over completely from the beginning.",
-   "After the robot knocked over the bookshelf and scared the hamster, Max went back to the drawing board."],
-  ["Burn bridges",
-   "To do something that permanently damages a relationship.",
-   "Kevin burned bridges with the cafeteria when he said the pizza tasted like a wet sock. He now brings lunch from home."],
-  // Page 8
-  ["Caught red-handed",
-   "Caught in the act of doing something wrong.",
-   "Tim was caught red-handed eating the last brownie — literally, his hands were covered in chocolate. He still denied it."],
-  ["Chip on your shoulder",
-   "To have an attitude because you feel you were treated unfairly.",
-   "Ever since losing the spelling bee on 'rhythm,' Jake had a chip on his shoulder. He spelled it right 500 times at home."],
-  ["Don't cry over spilled milk",
-   "Don't be upset over something that can't be changed.",
-   "Don't cry over spilled milk — but DO cry if it was the last chocolate milk at the café. That one's valid."],
-  ["Bite the dust",
-   "To fail, be defeated, or stop working.",
-   "Jake's science robot lasted exactly four seconds before it bit the dust — it drove straight off the table and into the fish tank."],
-  ["Get a taste of your own medicine",
-   "To experience the same bad treatment you give others.",
-   "Mia always poked people with her pencil. One day she got a taste of her own medicine. Turns out it doesn't feel great."],
-  // Page 9
-  ["Good things come to those who wait",
-   "Be patient and you will be rewarded.",
-   "Dad said good things come to those who wait — so I waited 45 minutes for the bathroom. He was right. SO worth it."],
-  ["Hit the books",
-   "To study hard.",
-   "The night before exams, the whole class hit the books. Leo hit his so hard he fell asleep on page 3."],
-  ["It takes two to tango",
-   "Both people in a situation are responsible for what happened.",
-   "When the twins blamed each other for the broken lamp, Mom said it takes two to tango. They both got grounded."],
-  ["Leave no stone unturned",
-   "To try every possible option to find something or solve a problem.",
-   "They left no stone unturned looking for the TV remote — found it in the freezer next to the fish sticks."],
-  ["Miss the boat",
-   "To miss an opportunity.",
-   "Jake missed the boat on the group project signup and ended up making a poster about shoelaces. He made it the BEST shoelace poster."],
-  // Page 10
-  ["No pain, no gain",
-   "You have to work hard and push through difficulty to achieve something.",
-   "Coach kept saying no pain, no gain during training. By lap 10, everyone was questioning their life choices."],
-  ["On thin ice",
-   "In a risky or dangerous situation.",
-   "After the third accidental fart in class, Ryan was on thin ice with Mrs. Peterson. The fourth one sealed his fate."],
-  ["Pull someone's leg",
-   "To joke or tease someone.",
-   "Dad said there was a crocodile in the swimming pool. He was pulling our leg — it was just a very large inflatable."],
-  ["Under someone's thumb",
-   "To be controlled by someone else.",
-   "After the cookie incident, Max was completely under his sister's thumb. She made him do her chores for a whole month."],
-  ["You can't judge a book by its cover",
-   "Don't judge something or someone only by the way they look.",
-   "The tiny new kid looked super quiet — turns out he could beatbox, juggle, AND speak four languages."],
-  // Page 11
-  ["Add fuel to the fire",
-   "To make a bad situation even worse.",
-   "When Mom was already upset about the broken vase, Jake added fuel to the fire by saying 'at least it wasn't the expensive one.' It was."],
-  ["All bark and no bite",
-   "Someone who makes threats or sounds scary but never follows through.",
-   "The hall monitor was all bark and no bite — he yelled 'WALK!' everywhere but ran everywhere himself."],
-  ["At the drop of a hat",
-   "To do something immediately, without any hesitation.",
-   "Lucy would burst into song at the drop of a hat. The grocery store. The dentist. The library. Especially the library."],
-  ["Blow hot and cold",
-   "To keep changing your mind about something.",
-   "Sam blew hot and cold about joining the swim team — said yes, said no, said yes again, then asked if the pool was heated."],
-  ["Break the ice",
-   "To say or do something to make people feel more comfortable.",
-   "To break the ice at the new school, Oliver told a joke. Nobody laughed. He told five more. He now has a lunch table to himself."],
-  // Page 12
-  ["Call it a day",
-   "To stop working and rest or finish for the day.",
-   "After building half a pillow fort and napping for three hours, Jake decided to call it a day. The fort was never finished."],
-  ["Come rain or shine",
-   "No matter what the weather or circumstances are.",
-   "The school play was happening come rain or shine — and it rained SO much the stage floated. The mermaid scene was accidentally perfect."],
-  ["Cry wolf",
-   "To keep asking for help when you don't really need it, so people stop believing you.",
-   "After faking sick five times, nobody believed Maya when she actually threw up in science class. She had officially cried wolf."],
-  ["Cut to the chase",
-   "To get to the important point without wasting time.",
-   "'Cut to the chase,' said Dad when I spent 20 minutes explaining why I needed a hamster. Reader, I got the hamster."],
-  ["Down to earth",
-   "Practical, sensible, and not snobbish or full of yourself.",
-   "Despite winning every talent show in school, Priya was totally down to earth. She still sat with everyone and shared her chips."],
-  // Page 13
-  ["Drive someone up the wall",
-   "To really annoy or frustrate someone.",
-   "Jake's constant humming drove his sister up the wall. She asked him to stop 11 times. On hum 12, she put headphones on and gave up."],
-  ["Drop the ball",
-   "To make a mistake or fail to do something important.",
-   "He completely dropped the ball on his book report — forgot the whole thing existed until 8 PM the night before. He wrote 3 pages in crayon."],
-  ["Eat humble pie",
-   "To admit you were wrong and apologize, often in an embarrassing way.",
-   "After bragging he'd easily win the relay race, Tom came in last and had to eat humble pie at dinner. It tasted like gym shoes."],
-  ["Face the music",
-   "To accept the unpleasant consequences of your actions.",
-   "After blaming the cat for breaking the window, Zoe had to face the music when the cat walked in from outside. The cat had an alibi."],
-  ["Get cold feet",
-   "To become nervous and back out of something you agreed to do.",
-   "Right before the talent show, Leo got cold feet and hid in the bathroom. He performed to the mirror instead. It went great."],
-  // Page 14
-  ["Get the ball rolling",
-   "To start something or kick off a project.",
-   "We needed someone to get the ball rolling on the bake sale. Tom volunteered, then immediately asked what a bake sale was."],
-  ["Give it a shot",
-   "To try something even if you're not sure you can do it.",
-   "Nobody thought Maya could eat the giant school burrito challenge. She gave it a shot. She won. She then slept for four hours."],
-  ["Go back to square one",
-   "To start over completely from the very beginning.",
-   "After the robot project fell apart — literally — the team went back to square one. The robot disagreed and kept rolling away."],
-  ["Go the extra mile",
-   "To put in more effort than what is expected.",
-   "Jake went the extra mile on his history project — he built a working Roman catapult. He also launched three pencils into the hallway."],
-  ["Have a ball",
-   "To have a really great, fun time.",
-   "Everyone had a ball at the class party — except for the ball itself, which rolled under the fridge and was never seen again."],
-  // Page 15
-  ["Head in the clouds",
-   "To be dreamy and not paying attention to what's happening around you.",
-   "During the math lesson, Jack had his head in the clouds — he was designing a spaceship in his notebook. It had a pizza oven on board."],
-  ["Hit the ground running",
-   "To start something quickly and with a lot of energy right from the beginning.",
-   "On the first day of school, Priya hit the ground running — she'd already read all the textbooks, met all the teachers, and formed a study group."],
-  ["In the same boat",
-   "To be in the same difficult or tricky situation as someone else.",
-   "None of us had done the reading, so we were all in the same boat. The boat was called 'Making Stuff Up in Class.'"],
-  ["Keep your chin up",
-   "To stay positive and hopeful even when things are hard.",
-   "After three games in a row, Coach told the team to keep their chins up. Tom kept his chin so high he tripped over the goal."],
-  ["Kick the bucket",
-   "To die (used in a funny, lighthearted way — not for real sadness).",
-   "The class goldfish, Bubbles, finally kicked the bucket after three years. We held a funeral with a juice box toast."],
-  // Page 16
-  ["Let sleeping dogs lie",
-   "Don't bring up old problems or arguments that have already been settled.",
-   "Mom said to let sleeping dogs lie about the glitter incident. Dad still finds glitter in his coffee sometimes."],
-  ["Look before you leap",
-   "Think carefully before doing something risky or important.",
-   "Noah didn't look before he leaped off the diving board — straight onto the inflatable flamingo. The flamingo did not survive."],
-  ["Lose your marbles",
-   "To go a bit crazy or become very confused.",
-   "After five hours of video games, Tom completely lost his marbles — he tried to pause real life when his mom called him for dinner."],
-  ["Make a mountain out of a molehill",
-   "To make a small problem seem much bigger and more serious than it actually is.",
-   "It was one tiny spider. Jake made a mountain out of a molehill and evacuated the entire bedroom. The spider was confused."],
-  ["Miss the mark",
-   "To fail to achieve the intended goal or get something wrong.",
-   "Kevin's joke about dinosaurs at the school assembly really missed the mark. He heard one person laugh — it was his own echo."],
-  // Page 17
-  ["Neck and neck",
-   "To be extremely close in a race or competition.",
-   "The two fastest kids in class were neck and neck in the race — until one tripped on a shoelace and rolled to the finish. He still came in second."],
-  ["Not my cup of tea",
-   "Something that you don't really enjoy or that doesn't suit you.",
-   "Ballet is really not my cup of tea — I tried a pirouette and knocked over the entire first row."],
-  ["Out of the blue",
-   "Something that happens suddenly and completely unexpectedly.",
-   "Out of the blue, the hamster escaped its cage and turned up in Ms. Lee's coffee mug. Everyone was surprised — especially Ms. Lee."],
-  ["Over the moon",
-   "To be extremely happy and excited about something.",
-   "When she found out the school trip was to a theme park and NOT a museum, Ella was over the moon. She screamed for 45 seconds straight."],
-  ["Pass the buck",
-   "To blame someone else or avoid taking responsibility for something.",
-   "When the cookie jar was empty, everyone passed the buck — even the dog got blamed, despite having no thumbs."],
-  // Page 18
-  ["Put your foot in your mouth",
-   "To say something embarrassing or wrong by accident.",
-   "Jake really put his foot in his mouth when he called the substitute teacher 'Mom.' In front of the whole class. Twice."],
-  ["Rain on someone's parade",
-   "To spoil someone's happy moment or excitement.",
-   "Lucy was showing off her new shoes when it started raining. Nature literally rained on her parade."],
-  ["Read between the lines",
-   "To understand the hidden or deeper meaning in what someone says.",
-   "When Mom said 'we'll see' about the puppy, I had to read between the lines. Reader, it always means no."],
-  ["Rise to the occasion",
-   "To handle a difficult situation better than expected.",
-   "When the science teacher was sick, Zoe rose to the occasion and taught the whole lesson herself. She gave everyone an A. Very popular."],
-  ["Rule of thumb",
-   "A general guideline based on experience, not exact rules.",
-   "As a rule of thumb: never eat the mystery meat on Fridays. This is not a suggestion. It is a survival tip."],
-  // Page 19
-  ["Steal the show",
-   "To get all the attention and praise during a performance or event.",
-   "The cat that wandered into the school play stole the show completely. The students are still recovering."],
-  ["Take it with a grain of salt",
-   "To not completely believe or trust something someone says.",
-   "When Jake said he could eat 100 hot dogs, everyone took it with a grain of salt. He managed 3 and had to lie down."],
-  ["The elephant in the room",
-   "An obvious problem or issue that everyone knows about but nobody wants to talk about.",
-   "The elephant in the room was that nobody had done the group project — they all walked in pretending to read their phones."],
-  ["Throw in the towel",
-   "To give up or admit that you have been defeated.",
-   "After 45 minutes trying to open the ketchup bottle, Dad finally threw in the towel. Mom opened it in two seconds."],
-  ["Tickled pink",
-   "To be very pleased, happy, and delighted about something.",
-   "Grandma was tickled pink when we made her a birthday card — until she read it and realized it said 'Happy Birthday Grandpa.' Oops."],
-  // Page 20
-  ["Up in the air",
-   "Something that is uncertain or not yet decided.",
-   "Whether we'd have PE outside or inside was completely up in the air — the clouds, the teacher's mood, and the forecast all disagreed."],
-  ["When pigs fly",
-   "Something that will never happen.",
-   "Dad said I could get a smartphone when pigs fly. I built a paper pig with wings and presented it at dinner. He said that didn't count."],
-  ["You can't have your cake and eat it too",
-   "You can't have everything — sometimes you have to make a choice.",
-   "You can't have your cake and eat it too — but try telling that to Leo, who ate the whole thing and was still surprised it was gone."],
-  ["Two peas in a pod",
-   "Two people who are very similar to each other in personality or behaviour.",
-   "Jake and his best friend were two peas in a pod — they both loved dinosaurs, hated vegetables, and fell asleep in every car ride."],
-  ["Under the table",
-   "Done secretly and often dishonestly, without anyone knowing.",
-   "The deal to swap homework answers was completely under the table — until someone's sheet fell out of their sock in class."],
-];
+// ═══════════════════════════════════════════════
+// WORKBOOK DATA — first 10 idioms
+// ═══════════════════════════════════════════════
+const WORKBOOK = {
+  0: {
+    scene: ['🐝','📋','🥪','🥪','🥪','🐶'],
+    bubble: "47 sandwiches done... 3 more for the dog?",
+    story: `Lily had to finish her science project, clean her room, bake cookies for the bake sale, AND practise her lines for the school play — all in one afternoon.\n\n"You're busy as a bee!" said her mum.\n\nLily didn't even have time to answer. She just buzzed past with a pile of books in one arm and a mixing bowl in the other.`,
+    qs: [
+      { type:'open', q:'What four things did Lily need to do all at once?' },
+      { type:'open', q:'When have YOU been busy as a bee? Write it here!' },
+      { type:'mc',   q:'"Busy as a bee" means…',
+        opts:['You are actually a bee 🐝','You really love honey','You are very, very busy working hard'],
+        ans:2 }
+    ]
+  },
+  1: {
+    scene: ['⛈️','🌊','🏫','🏊','👨‍🏫'],
+    bubble: "Jake... why are you wearing a pool float?",
+    story: `Jake looked out of the window before school and saw the biggest storm he had ever seen. Rain was hammering the windows. Puddles were the size of swimming pools.\n\nHe packed his umbrella, wore his raincoat, and put on his rubber boots.\n\nHe STILL arrived at school completely soaked, dripping all over the classroom floor.\n\n"It was raining cats and dogs, miss," he explained. His teacher handed him a towel and tried very hard not to laugh.`,
+    qs: [
+      { type:'open', q:'Why did Jake get soaked even though he brought an umbrella AND a raincoat?' },
+      { type:'open', q:'Describe the worst rainstorm you have ever seen!' },
+      { type:'mc',   q:'"It\'s raining cats and dogs" means…',
+        opts:['Cats and dogs are falling from the sky 🐱🐶','It is raining very, very heavily','The weather is sunny and warm'],
+        ans:1 }
+    ]
+  },
+  2: {
+    scene: ['🍪','🍪','🍪','😰','📝','🎤'],
+    bubble: "200 cookies AND the spelling bee?!",
+    story: `Emma wanted to do everything at the school fair. She signed up to bake 200 cupcakes, run the photo booth, AND be the main host for the whole event.\n\nBy 9 o'clock in the morning, she had flour in her hair, a broken camera around her neck, and no voice left from practising her hosting lines.\n\n"I think I bit off more than I could chew," she whispered to her friend — who was doing exactly one job and having a great time.`,
+    qs: [
+      { type:'open', q:'What three things did Emma try to do at once?' },
+      { type:'open', q:'Have you ever tried to do too much at once? What happened?' },
+      { type:'mc',   q:'"Bite off more than you can chew" means…',
+        opts:['You ate your food too fast','You tried to take on too many things at once','You forgot your lunch'],
+        ans:1 }
+    ]
+  },
+  3: {
+    scene: ['🐹','🔓','🕵️','🔎','👧'],
+    bubble: "The loose bar on the LEFT — I knew it!",
+    story: `The class hamster, Nibbles, kept escaping his cage — and nobody could figure out how.\n\nMrs. Green checked the door. Zara checked the water bottle. Sam checked the food hatch.\n\nThen Tom said quietly, "I think he's squeezing through that loose bar on the left side."\n\nEveryone looked. There it was — one bar, slightly bent, just wide enough for a chubby hamster.\n\n"Tom, you've hit the nail on the head!" said Mrs. Green. Nibbles looked pleased that his secret was finally out.`,
+    qs: [
+      { type:'open', q:'How did Tom figure out how Nibbles was escaping?' },
+      { type:'open', q:'Write about a time you figured something out that nobody else could!' },
+      { type:'mc',   q:'"Hit the nail on the head" means…',
+        opts:['You hammered something perfectly','You got the answer exactly right','You hurt your thumb with a hammer'],
+        ans:1 }
+    ]
+  },
+  4: {
+    scene: ['🪄','🎩','💥','😱','🎪'],
+    bubble: "My only trick... and the hat broke.",
+    story: `For the school talent show, Zara spent two whole months practising just one magic trick: pulling a rabbit from her top hat.\n\nShe practised every single day. She was READY.\n\nBut five minutes before she went on stage, her top hat snapped in half.\n\nWith no other tricks to perform, Zara had to walk off stage with a broken hat and a very confused rabbit.\n\n"Next time," said her dad kindly, "let's learn two tricks. Don't put all your eggs in one basket, love."`,
+    qs: [
+      { type:'open', q:'Why couldn\'t Zara perform in the talent show?' },
+      { type:'open', q:'How could Zara have been better prepared? What would YOU have done?' },
+      { type:'mc',   q:'"Don\'t put all your eggs in one basket" means…',
+        opts:['Always carry eggs carefully','Have more than one plan in case one fails','Use a basket when you go shopping'],
+        ans:1 }
+    ]
+  },
+  5: {
+    scene: ['🎂','🎁','🤫','😬','👴'],
+    bubble: "Grandpa! Are you ready for your surp— OH NO.",
+    story: `The whole family was planning a secret birthday party for Grandpa. Balloons were hidden in the wardrobe. A cake was in the fridge. Cousins were arriving quietly through the back door.\n\nThey told only one person the plan — Leo.\n\n"Don't say a word," Mum warned him.\n\nBut at dinner that night, Leo looked at Grandpa and smiled. "Grandpa, are you excited about your big surpr—"\n\n"LEO!" everyone shouted at once.\n\nLeo had spilled the beans before the soup even arrived.`,
+    qs: [
+      { type:'open', q:'What secret was Leo supposed to keep?' },
+      { type:'open', q:'Have you ever accidentally spilled the beans about something? What happened?' },
+      { type:'mc',   q:'"Spill the beans" means…',
+        opts:['Drop your food on the floor','Accidentally tell a secret','Make a mess in the kitchen'],
+        ans:1 }
+    ]
+  },
+  6: {
+    scene: ['🌧️','😢','🏃','🏫','🏅','🎉'],
+    bubble: "Indoor Olympics it is! 🥇",
+    story: `Sports Day was the most exciting day of the whole school year — until it wasn't.\n\nThe morning arrived grey and pouring. Everyone sat inside looking sadly out of the window as their carefully planned races and relay events got rained out.\n\nThen Mrs. Kumar clapped her hands. "Right! Indoor Olympics!"\n\nShe set up a paper airplane competition, an origami folding race, and the most spectacular dance-off the school had ever seen.\n\n"You see?" she grinned. "Every cloud has a silver lining."`,
+    qs: [
+      { type:'open', q:'What good thing came out of the rainy, cancelled Sports Day?' },
+      { type:'open', q:'Can you think of a time when something bad turned out to have a silver lining?' },
+      { type:'mc',   q:'"Every cloud has a silver lining" means…',
+        opts:['Clouds are made of silver','Something good can always be found in a bad situation','It will stop raining very soon'],
+        ans:1 }
+    ]
+  },
+  7: {
+    scene: ['🏙️','😨','🐟','💧','🤝','😊'],
+    bubble: "This city is SO big... I'm lost already.",
+    story: `When Jake's family moved from their tiny, quiet village to a giant, noisy city, everything felt completely wrong.\n\nThe streets were packed. The school had 800 students. The lunch hall was the size of an aeroplane hangar.\n\nJake sat alone on his first day, feeling like a fish out of water — surrounded by people but completely on his own.\n\nBut by week three, he'd made five friends, found the best pizza shop in the neighbourhood, and knew a shortcut through the park that nobody else had discovered.\n\nThe water, it turned out, wasn't so bad after all.`,
+    qs: [
+      { type:'open', q:'Why did Jake feel like a fish out of water in the city?' },
+      { type:'open', q:'Have you ever felt like a fish out of water somewhere new? Describe it!' },
+      { type:'mc',   q:'"A fish out of water" means…',
+        opts:['You enjoy swimming a lot','You feel uncomfortable or out of place in a new situation','You have lost your pet fish'],
+        ans:1 }
+    ]
+  },
+  8: {
+    scene: ['📝','😌','⏱️','😤','🏆'],
+    bubble: "Done in 4 minutes. Piece of cake! 🍰",
+    story: `The whole class had been dreading the Friday spelling test for a week. Everyone was whispering nervously, checking their word lists one last time.\n\nEveryone except Priya.\n\nPriya had read every single word three times the night before — and then read them three more times just to be sure.\n\nWhen the test started, she wrote her answers calmly, checked them once, and put her pencil down with four minutes still on the clock.\n\n"That was a piece of cake," she whispered.\n\nThe person sitting next to her, who was still on question two, did NOT agree.`,
+    qs: [
+      { type:'open', q:'Why was the spelling test a piece of cake for Priya?' },
+      { type:'open', q:'What is something that feels like a piece of cake for you?' },
+      { type:'mc',   q:'"Piece of cake" means…',
+        opts:['A delicious slice of cake 🎂','Something that is very easy to do','A special treat or reward'],
+        ans:1 }
+    ]
+  },
+  9: {
+    scene: ['🎁','🃏','😁','👨‍🏫','😲','🙈'],
+    bubble: "It's just your surprise CA— I mean nothing!!",
+    story: `The whole class had worked in secret for a whole week on a giant "Thank You" card for their teacher, Mr. Ross. It was covered in drawings, stickers, and kind messages.\n\nThey hid it carefully in Maya's desk drawer.\n\n"Not a word," said everyone.\n\nThe next morning, Mr. Ross noticed Maya giggling at her desk.\n\n"What's so funny, Maya?" he asked.\n\n"Nothing!" she said, turning bright red. "It's just... your card is so— I MEAN—"\n\nEveryone groaned.\n\nMaya had let the cat out of the bag, and the cat had nowhere to hide.`,
+    qs: [
+      { type:'open', q:'What secret was Maya supposed to keep for Mr. Ross?' },
+      { type:'open', q:'Have you ever accidentally let the cat out of the bag? What happened next?' },
+      { type:'mc',   q:'"Let the cat out of the bag" means…',
+        opts:['You own a cat that keeps escaping','You accidentally revealed a secret','You found something that was lost'],
+        ans:1 }
+    ]
+  }
+};
 
-const COLORS = [
-  "#f87171","#fb923c","#facc15","#4ade80","#34d399",
-  "#22d3ee","#60a5fa","#a78bfa","#f472b6","#f43f5e",
-  "#f87171","#fb923c","#facc15","#4ade80","#34d399",
-  "#22d3ee","#60a5fa","#a78bfa","#f472b6","#f43f5e",
-];
+// ═══════════════════════════════════════════════
+// IDIOM DATA
+// ═══════════════════════════════════════════════
+const IDIOMS=[["Busy as a bee","To be very busy and working hard all the time.","Mom was busy as a bee making 47 sandwiches for the school trip — she accidentally made three for the dog too.","🐝"],["It's raining cats and dogs","It is raining very, very heavily.","It was raining cats and dogs, so Jake wore his pool float to school. His teacher was NOT impressed.","🌧️"],["Bite off more than you can chew","To try to do something that is too big or difficult for you.","Emma bit off more than she could chew when she promised to bake 200 cookies AND win the spelling bee. Her oven cried.","🐛"],["Hit the nail on the head","To be exactly right about something.","When Tom said 'I think the dog ate my homework,' he hit the nail on the head.","🥊"],["Don't put all your eggs in one basket","Don't depend on just one plan — always have a backup!","Jake asked only one friend to his birthday party. That friend was sick and the whole pizza went to his little sister.","🥚"],["Spill the beans","To accidentally reveal a secret.","Lucy spilled the beans about the surprise party when she said 'Happy Birthday!' to Grandma two days early.","🫘"],["Every cloud has a silver lining","Even bad situations have something good in them.","Sam broke his arm — but his classmates drew 57 drawings on his cast, including a T-Rex riding a unicycle.","🌤️"],["A fish out of water","Someone who feels uncomfortable in a new or strange situation.","At ballet class, Leo kept doing karate kicks instead of pirouettes. The teacher gave him a gold star for effort anyway.","🐟"],["Piece of cake","Something that is very easy to do.","Mia said the science test was a piece of cake. The rest of us had been studying for a week.","😴"],["Let the cat out of the bag","To accidentally reveal information meant to be kept secret.","Dad let the cat out of the bag when he yelled 'Hide! The SURPRISE GUEST is here!' before Grandpa rang the doorbell.","🐱"],["Break a leg","Good luck! (used especially before a performance).","Before the school play, Mrs. Lee told everyone to break a leg. Tim hopped on one foot the whole time.","🦵"],["Cost an arm and a leg","To be very expensive.","Those sneakers cost an arm and a leg — Dad said he'd need to sell the couch, the TV, and possibly the hamster.","💸"],["Under the weather","To feel sick or not well.","Zoe felt under the weather on PE day. Funny how she always feels better right at lunchtime.","🤒"],["Hit the sack","To go to bed and sleep.","After eating an entire birthday cake by himself, Jake hit the sack at 6 PM and slept until Tuesday.","😪"],["Once in a blue moon","Something that happens very rarely.","Ben cleans his room once in a blue moon — scientists are still waiting for it to happen a second time.","🌙"],["Bite the bullet","To do something unpleasant but necessary.","Max had to bite the bullet and eat the broccoli. He swallowed it whole like a baby shark.","😬"],["Beat around the bush","To avoid saying something directly.","When asked if he fed the fish, Tom beat around the bush for ten minutes. Spoiler: he had not fed the fish.","🌿"],["Kill two birds with one stone","To solve two problems with one action.","By wearing her costume to school on the way to the party, Lily confused every driver on the road.","🐦"],["The ball is in your court","It is your turn to take action or make a decision.","Dad said the ball was in my court about getting a dog. I brought him 17 pamphlets, a collar, and a PowerPoint.","🏀"],["Jump on the bandwagon","To join a trend because everyone else is doing it.","When fidget spinners came out, everyone jumped on the bandwagon — including the principal, who spun one during assembly.","🎺"],["Barking up the wrong tree","To make the wrong choice or look in the wrong place.","The detective suspected the goldfish of stealing the cookies. It was definitely the dog.","🐕"],["Cut corners","To do something the easy way, skipping important steps.","Jake cut corners on his volcano project and used ketchup instead of lava. Delicious, but he got a C.","✂️"],["The best of both worlds","To enjoy two different advantages at the same time.","Having a pet that's half cat, half dog would be the best of both worlds — until it meowed AND barked at 3 AM.","🌍"],["Speak of the devil","Said when someone appears right after you were talking about them.","'Speak of the devil!' said Mom — right as I walked in covered in mud, two seconds after she called me well-behaved.","👻"],["See eye to eye","To agree with someone.","Tom and his sister never see eye to eye on pizza toppings. One says pineapple, one says never. Three years.","👀"],["Once bitten, twice shy","After a bad experience, you are more careful next time.","After sitting on a cactus at the science fair, Maya checked every chair for three months.","🐍"],["On the fence","To be unsure or undecided about something.","Jake was on the fence about joining the chess club — until he saw they got free cookies at every meeting.","🧱"],["Going bananas","To go crazy or become very excited or upset.","The class went bananas when the teacher said there was no homework for a whole week. Two kids actually fainted.","🍌"],["A blessing in disguise","Something that seems bad but turns out to be good.","Missing the bus was a blessing in disguise — Ella found a five-dollar bill, a puppy, and a half-eaten sandwich.","✨"],["Better late than never","It is better to do something late than not do it at all.","Grandpa finally learned to use emojis at age 75. Better late than never — he now sends 40 a day.","⏰"],["Hang in there","To keep trying and not give up.","Coach told the team to hang in there. They were losing 12–0. Final score: 15–0. Still proud.","💪"],["Get out of hand","To become difficult to control.","The pillow fight got out of hand when someone brought a sleeping bag full of feathers. Teacher still finds them.","🙈"],["Give someone the cold shoulder","To ignore someone on purpose.","After the glitter incident, Sam gave everyone the cold shoulder for a week. The classroom still sparkles.","🥶"],["Back to the drawing board","To start something over completely from the beginning.","After the robot knocked over the bookshelf and scared the hamster, Max went back to the drawing board.","🎨"],["Burn bridges","To permanently damage a relationship.","Kevin burned bridges with the cafeteria when he said the pizza tasted like a wet sock. He now brings lunch from home.","🔥"],["Caught red-handed","Caught in the act of doing something wrong.","Tim was caught red-handed eating the last brownie — his hands were covered in chocolate. He still denied it.","🚨"],["Chip on your shoulder","To have an attitude because you feel treated unfairly.","Ever since losing the spelling bee on 'rhythm,' Jake had a chip on his shoulder. He spelled it right 500 times at home.","😤"],["Don't cry over spilled milk","Don't be upset over something that can't be changed.","Don't cry over spilled milk — but DO cry if it was the last chocolate milk. That one's valid.","🥛"],["Bite the dust","To fail, be defeated, or stop working.","Jake's robot lasted four seconds before it bit the dust — it drove off the table straight into the fish tank.","💥"],["Get a taste of your own medicine","To experience the same bad treatment you give others.","Mia always poked people with her pencil. One day she got a taste of her own medicine. Turns out it doesn't feel great.","💊"],["Good things come to those who wait","Be patient and you will be rewarded.","Dad said good things come to those who wait — so I waited 45 minutes for the bathroom. SO worth it.","⏳"],["Hit the books","To study hard.","The night before exams, the whole class hit the books. Leo hit his so hard he fell asleep on page 3.","📚"],["It takes two to tango","Both people in a situation are responsible.","When the twins blamed each other for the broken lamp, Mom said it takes two to tango. They both got grounded.","💃"],["Leave no stone unturned","To try every possible option to find something.","They left no stone unturned looking for the TV remote — found it in the freezer next to the fish sticks.","🔍"],["Miss the boat","To miss an opportunity.","Jake missed the boat on the group project signup and made a poster about shoelaces. He made it the BEST shoelace poster.","🚢"],["No pain, no gain","You have to work hard to achieve something.","Coach kept saying no pain, no gain. By lap 10, everyone was questioning their life choices.","🏋️"],["On thin ice","In a risky or dangerous situation.","After the third accidental fart in class, Ryan was on thin ice with Mrs. Peterson. The fourth one sealed his fate.","🧊"],["Pull someone's leg","To joke or tease someone.","Dad said there was a crocodile in the pool. He was pulling our leg — it was just a very large inflatable.","😄"],["Under someone's thumb","To be controlled by someone else.","After the cookie incident, Max was under his sister's thumb. She made him do her chores for a whole month.","👍"],["You can't judge a book by its cover","Don't judge something or someone only by the way they look.","The tiny new kid looked super quiet — turns out he could beatbox, juggle, AND speak four languages.","📖"],["Add fuel to the fire","To make a bad situation even worse.","When Mom was upset about the vase, Jake said 'at least it wasn't the expensive one.' It was.","🔥"],["All bark and no bite","Someone who makes threats but never follows through.","The hall monitor was all bark and no bite — he yelled 'WALK!' but ran everywhere himself.","🐶"],["At the drop of a hat","To do something immediately, without hesitation.","Lucy would burst into song at the drop of a hat. The grocery store. The dentist. Especially the library.","🎩"],["Blow hot and cold","To keep changing your mind about something.","Sam blew hot and cold about the swim team — said yes, no, yes again, then asked if the pool was heated.","🌬️"],["Break the ice","To say or do something to make people feel more comfortable.","To break the ice, Oliver told a joke. Nobody laughed. He told five more. He now has a lunch table to himself.","🧊"],["Call it a day","To stop working and rest for the day.","After building half a pillow fort and napping for three hours, Jake called it a day. The fort was never finished.","📅"],["Come rain or shine","No matter what the weather or circumstances are.","The school play was happening come rain or shine — it rained so much the stage floated. Mermaid scene: perfect.","🌦️"],["Cry wolf","To keep asking for help when you don't really need it.","After faking sick five times, nobody believed Maya when she actually threw up in science class.","🐺"],["Cut to the chase","To get to the important point without wasting time.","'Cut to the chase,' said Dad when I spent 20 minutes explaining why I needed a hamster. Reader, I got the hamster.","✂️"],["Down to earth","Practical, sensible, and not snobbish.","Despite winning every talent show, Priya was totally down to earth. She still shared her chips with everyone.","🌱"],["Drive someone up the wall","To really annoy or frustrate someone.","Jake's constant humming drove his sister up the wall. She asked him to stop 11 times. On hum 12, she gave up.","🚗"],["Drop the ball","To make a mistake or fail to do something important.","He forgot the book report until 8 PM the night before. He wrote 3 pages in crayon.","⚽"],["Eat humble pie","To admit you were wrong and apologize in an embarrassing way.","After bragging he'd win the relay race easily, Tom came in last and had to eat humble pie at dinner.","🥧"],["Face the music","To accept the consequences of your actions.","After blaming the cat for breaking the window, Zoe had to face the music when the cat walked in from outside.","🎵"],["Get cold feet","To become nervous and back out of something.","Right before the talent show, Leo hid in the bathroom. He performed to the mirror instead. It went great.","❄️"],["Get the ball rolling","To start something or kick off a project.","We needed someone to get the ball rolling on the bake sale. Tom volunteered, then asked what a bake sale was.","🎳"],["Give it a shot","To try something even if you're not sure you can.","Nobody thought Maya could eat the giant school burrito. She won. She slept for four hours after.","🚀"],["Go back to square one","To start over completely from the beginning.","After the robot project fell apart literally, the team went back to square one. The robot kept rolling away.","⬛"],["Go the extra mile","To put in more effort than what is expected.","Jake built a working Roman catapult for his history project. He also launched three pencils into the hallway.","🏃"],["Have a ball","To have a really great, fun time.","Everyone had a ball at the class party — except the ball, which rolled under the fridge and was never seen again.","🎉"],["Head in the clouds","To be dreamy and not paying attention to what's happening.","During math, Jack was designing a spaceship in his notebook. It had a pizza oven on board.","☁️"],["Hit the ground running","To start something quickly and with a lot of energy right away.","On day one, Priya had already read all the textbooks, met all the teachers, and formed a study group.","🏃"],["In the same boat","To be in the same difficult situation as someone else.","None of us had done the reading. The boat was called 'Making Stuff Up in Class.'","⛵"],["Keep your chin up","To stay positive even when things are hard.","Tom kept his chin so high up he tripped over the goal. Still proud.","😊"],["Kick the bucket","To die (used in a funny, lighthearted way).","The class goldfish, Bubbles, finally kicked the bucket. We held a funeral with a juice box toast.","🪣"],["Let sleeping dogs lie","Don't bring up old problems that have been resolved.","Mom said to let sleeping dogs lie about the glitter incident. Dad still finds glitter in his coffee.","🐕"],["Look before you leap","Think carefully before doing something risky.","Noah didn't look before leaping off the diving board — straight onto the inflatable flamingo. It did not survive.","🌊"],["Lose your marbles","To go a bit crazy or become very confused.","After five hours of video games, Tom tried to pause real life when his mom called him for dinner.","🤪"],["Make a mountain out of a molehill","To make a small problem seem much bigger than it is.","It was one tiny spider. Jake evacuated the entire bedroom. The spider was confused.","⛰️"],["Miss the mark","To fail to achieve the intended goal.","Kevin's dinosaur joke at assembly missed the mark. He heard one laugh — it was his own echo.","🎯"],["Neck and neck","To be extremely close in a race or competition.","The two fastest kids were neck and neck — until one tripped and rolled to the finish. He still came in second.","🏎️"],["Not my cup of tea","Something that you don't enjoy or that doesn't suit you.","Ballet is not my cup of tea — I tried a pirouette and knocked over the entire first row.","☕"],["Out of the blue","Something that happens suddenly and unexpectedly.","Out of the blue, the hamster appeared in Ms. Lee's coffee mug. Everyone was surprised — especially Ms. Lee.","💥"],["Over the moon","To be extremely happy and excited about something.","When the trip turned out to be a theme park and NOT a museum, Ella screamed for 45 seconds straight.","🌕"],["Pass the buck","To blame someone else or avoid responsibility.","When the cookie jar was empty, everyone passed the buck — even the dog got blamed, despite having no thumbs.","🪙"],["Put your foot in your mouth","To say something embarrassing or wrong by accident.","Jake called the substitute teacher 'Mom.' In front of the whole class. Twice.","👣"],["Rain on someone's parade","To spoil someone's happy moment or excitement.","Lucy was showing off her new shoes when it started raining. Nature literally rained on her parade.","🌂"],["Read between the lines","To understand the hidden or deeper meaning in what someone says.","When Mom said 'we'll see' about the puppy, I read between the lines. It always means no.","📖"],["Rise to the occasion","To handle a difficult situation better than expected.","When the teacher was sick, Zoe taught the whole lesson herself. She gave everyone an A.","🏆"],["Rule of thumb","A general guideline based on experience.","As a rule of thumb: never eat the mystery meat on Fridays. This is not a suggestion. It is a survival tip.","👆"],["Steal the show","To get all the attention during a performance or event.","The cat that wandered into the school play stole the show completely. The students are still recovering.","🎭"],["Take it with a grain of salt","To not completely believe or trust something someone says.","When Jake said he could eat 100 hot dogs, everyone took it with a grain of salt. He managed 3 and lay down.","🧂"],["The elephant in the room","An obvious problem nobody wants to talk about.","The elephant in the room was that nobody had done the group project — they all pretended to read their phones.","🐘"],["Throw in the towel","To give up or admit defeat.","After 45 minutes trying to open the ketchup bottle, Dad threw in the towel. Mom opened it in two seconds.","🥊"],["Tickled pink","To be very pleased and delighted about something.","Grandma was tickled pink by our birthday card — until she noticed it said 'Happy Birthday Grandpa.' Oops.","🩷"],["Up in the air","Something that is uncertain or not yet decided.","Whether we'd have PE outside was completely up in the air — the clouds, the mood, and the forecast all disagreed.","🎈"],["When pigs fly","Something that will never happen.","Dad said I could get a smartphone when pigs fly. I built a paper pig with wings. He said that didn't count.","🐷"],["You can't have your cake and eat it too","You can't have everything — sometimes you must choose.","Leo ate the whole cake and was somehow still surprised it was gone.","🎂"],["Two peas in a pod","Two people who are very similar to each other in personality or behaviour.","Jake and his best friend were two peas in a pod — dinosaurs, no vegetables, asleep in every car ride.","👫"],["Under the table","Done secretly and often dishonestly.","The homework-swap deal was under the table — until someone's sheet fell out of their sock in class.","🤫"]];
 
-const EMOJIS = [
-  "🐝","🌧️","🐛","🥊","🥚",
-  "🫘","🌤️","🐟","😴","🐱",
-  "🦵","💸","🤒","😪","🌙",
-  "😬","🌿","🐦","🏀","🎺",
-  "🐕","✂️","🌍","👻","👀",
-  "🐍","🧱","🍌","✨","⏰",
-  "💪","🙈","🥶","🎨","🔥",
-  "🚨","😤","🥛","💥","💊",
-  "⏳","📚","💃","🔍","🚢",
-  "🏋️","🧊","😄","👍","📖",
-  "🔥","🐶","🎩","🌬️","🧊",
-  "📅","🌦️","🐺","✂️","🌱",
-  "🚗","⚽","🥧","🎵","❄️",
-  "🎳","🚀","⬛","🏃","🎉",
-  "☁️","🏃","⛵","😊","🪣",
-  "🐕","🌊","🤪","⛰️","🎯",
-  "🏎️","☕","💥","🌕","🪙",
-  "👣","🌂","📖","🏆","👆",
-  "🎭","🧂","🐘","🥊","🩷",
-  "🎈","🐷","👫","🤫","🎂",
-];
+const BADGES=[{id:"b1",week:1,emoji:"🐣",name:"First Step!"},{id:"b5",week:5,emoji:"🐝",name:"Busy Bee"},{id:"b10",week:10,emoji:"🦋",name:"Flutter Explorer"},{id:"b15",week:15,emoji:"🌟",name:"Star Learner"},{id:"b20",week:20,emoji:"🏆",name:"Idiom Champion"}];
+const COLORS=["#f87171","#fb923c","#facc15","#4ade80","#34d399","#22d3ee","#60a5fa","#a78bfa","#f472b6","#f43f5e","#f87171","#fb923c","#facc15","#4ade80","#34d399","#22d3ee","#60a5fa","#a78bfa","#f472b6","#f43f5e"];
+const TITLE_COLORS=[["#1d4ed8","#bfdbfe"],["#0e7490","#cffafe"],["#15803d","#dcfce7"],["#b45309","#fef3c7"],["#9333ea","#f3e8ff"],["#be185d","#fce7f3"],["#c2410c","#ffedd5"],["#065f46","#d1fae5"],["#1e40af","#dbeafe"],["#7c2d12","#fef2f2"]];
+const KEY='idioms_v2';
 
-const TOTAL_PAGES = 20;
-let currentPage = null;
+function loadS(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.weeks)return s;}catch(e){}const w={};for(let i=1;i<=20;i++)w[i]={unlocked:i===1,completed:false,best:0,tries:0};return{weeks:w,badges:[],streak:0};}
+function saveS(){localStorage.setItem(KEY,JSON.stringify(S));}
 
-// ── ROUTING via URL hash ────────────────────────────────────────────────────
-function getHashPage() {
-  const m = location.hash.match(/^#page-(\d+)$/);
-  return m ? parseInt(m[1]) : null;
+let S=loadS(),CW=1,WBI=0,FLI=0,QQ=[],QA=[],QI=0;
+
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function goHome(){renderHome();show('view-home');}
+
+// ── HOME ──
+function renderHome(){
+  const done=Object.values(S.weeks).filter(w=>w.completed).length;
+  document.getElementById('sv').textContent=S.streak;
+  document.getElementById('pb').style.width=`${done/20*100}%`;
+  document.getElementById('pbl').textContent=`${done} / 20 done`;
+  const br=document.getElementById('brow');br.innerHTML='';
+  BADGES.forEach(b=>{const el=document.createElement('div');el.className='badge-chip'+(S.badges.includes(b.id)?'':' dim');el.innerHTML=`${b.emoji} ${b.name}`;br.appendChild(el);});
+  const g=document.getElementById('wgrid');g.innerHTML='';
+  for(let w=1;w<=20;w++){const ws=S.weeks[w],s=(w-1)*5,c=COLORS[(w-1)%20];
+    const card=document.createElement('div');
+    card.className='wk'+(ws.unlocked?'':' locked')+(ws.completed?' done':'');
+    card.style.borderTopColor=c;
+    const st=ws.unlocked?(ws.completed?'<span class="wk-tag t-done">✅ Passed</span>':'<span class="wk-tag t-open">📖 Open</span>'):'<span class="wk-tag t-lock">🔒 Locked</span>';
+    card.innerHTML=`${ws.unlocked?'':`<span class="wk-lock-icon">🔒</span>`}<div class="wk-num">Week ${w}</div><div class="wk-em">${IDIOMS[s][3]}</div><div class="wk-range">#${s+1}–#${s+5}</div>${st}`;
+    if(ws.unlocked)card.onclick=()=>openWeek(w);
+    g.appendChild(card);
+  }
 }
 
-window.addEventListener('hashchange', () => {
-  const p = getHashPage();
-  if (p && p >= 1 && p <= TOTAL_PAGES) {
-    renderPage(p);
+// ── WEEK ──
+function openWeek(w){
+  CW=w;const s=(w-1)*5,ws=S.weeks[w];
+  document.getElementById('wk-title').textContent=`Week ${w}`;
+  document.getElementById('wk-range').textContent=`Idioms #${s+1} – #${s+5}`;
+  const qb=document.getElementById('qbtn');
+  qb.textContent=ws.completed?'✅ Passed! Retry?':ws.tries>0?`✏️ Retry Quiz (${ws.tries}×)`:'✏️ Take Quiz';
+  const pv=document.getElementById('wkprev');pv.innerHTML='';
+  for(let i=0;i<5;i++){const id=IDIOMS[s+i],row=document.createElement('div');row.className='week-preview-item';row.innerHTML=`<span style="font-size:1.3rem">${id[3]}</span><span>"${id[0]}"</span>`;pv.appendChild(row);}
+  document.getElementById('rb-back').onclick=()=>show('view-week');
+  document.getElementById('fl-back').onclick=()=>show('view-week');
+  document.getElementById('qz-back').onclick=()=>show('view-week');
+  show('view-week');
+}
+
+// ── WORKBOOK READ ──
+function startRead(){WBI=0;renderWB();show('view-read');}
+
+function renderWB(){
+  const s=(CW-1)*5,n=s+WBI;
+  const[title,meaning,example,emoji]=IDIOMS[n];
+  const color=COLORS[n%20];
+  const tc=TITLE_COLORS[WBI%10];
+  const wb=WORKBOOK[n];
+
+  document.getElementById('wb-ctr').textContent=`${WBI+1} of 5`;
+  document.getElementById('wb-prev').disabled=WBI===0;
+  document.getElementById('wb-next').disabled=WBI===4;
+
+  const wrap=document.getElementById('wb-page-wrap');
+  wrap.innerHTML='';
+  const page=document.createElement('div');
+  page.className='wb-page';
+  page.style.cssText=`background:white;border-radius:20px;box-shadow:0 6px 30px rgba(92,45,145,.15);overflow:hidden;`;
+
+  // Title banner
+  const banner=document.createElement('div');
+  banner.className='wb-title-banner';
+  banner.style.background=`linear-gradient(135deg,${tc[0]},${color})`;
+  banner.style.color='white';
+  banner.innerHTML=`<div class="wb-title-deco"></div><div class="wb-idiom-num">Idiom #${n+1}</div><div class="wb-idiom-title">${title}</div>`;
+  page.appendChild(banner);
+
+  // Scene illustration
+  const scene=document.createElement('div');
+  scene.className='wb-scene';
+  scene.style.borderBottom=`3px solid ${tc[1]}`;
+  if(wb){
+    const inner=document.createElement('div');inner.className='wb-scene-inner';
+    // left: emoji characters
+    const chars=document.createElement('div');chars.style.cssText='display:flex;align-items:flex-end;gap:6px;flex:1;justify-content:center;flex-wrap:wrap;';
+    wb.scene.forEach((em,i)=>{const s=document.createElement('span');s.className='scene-char'+(i===0?' big':i>3?' small':'');s.textContent=em;chars.appendChild(s);});
+    inner.appendChild(chars);
+    // speech bubble
+    const bub=document.createElement('div');bub.className='scene-bubble';bub.textContent=wb.bubble;
+    inner.appendChild(bub);
+    scene.appendChild(inner);
   } else {
-    renderHome();
+    // simple emoji display for idioms 11+
+    const big=document.createElement('div');big.style.cssText='font-size:5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.15))';big.textContent=emoji;
+    scene.appendChild(big);
   }
-});
+  page.appendChild(scene);
 
-window.addEventListener('load', () => {
-  buildHome();
-  const p = getHashPage();
-  if (p && p >= 1 && p <= TOTAL_PAGES) {
-    renderPage(p);
+  // Meaning
+  const ms=document.createElement('div');ms.className='wb-section wb-meaning';
+  ms.innerHTML=`<div class="ws-label" style="color:#1d4ed8">💡 What it means</div><div class="ws-text">${meaning}</div>`;
+  page.appendChild(ms);
+
+  // Example
+  const ex=document.createElement('div');ex.className='wb-section wb-example';
+  ex.innerHTML=`<div class="ws-label">🌟 Example</div><div class="ws-text">"${example}"</div>`;
+  page.appendChild(ex);
+
+  if(wb){
+    // Mini story
+    const st=document.createElement('div');st.className='wb-section wb-story';
+    st.innerHTML=`<div class="ws-label">📖 Mini Story</div><div class="ws-text">${wb.story.replace(/\n\n/g,'</div><div class="ws-text" style="margin-top:10px">')}</div>`;
+    page.appendChild(st);
+
+    // Practice
+    const pr=document.createElement('div');pr.className='wb-practice';
+    pr.innerHTML=`<div class="ws-label">✏️ Practice Questions</div>`;
+    const ul=document.createElement('ul');ul.className='pq-list';
+    wb.qs.forEach((q,qi)=>{
+      const li=document.createElement('li');
+      if(q.type==='open'){
+        li.className='pq-item';
+        li.innerHTML=`<strong>Q${qi+1}.</strong> ${q.q}`;
+      } else {
+        li.className='pq-item mc';
+        let opts=q.opts.map((o,oi)=>{
+          const cls=oi===q.ans?'correct':'wrong';
+          const ico=oi===q.ans?'✅':'❌';
+          return `<div class="mc-opt ${cls}"><span class="ico">${ico}</span>${o}</div>`;
+        }).join('');
+        li.innerHTML=`<div class="pq-mc-title"><strong>Q${qi+1}.</strong> ${q.q}</div>${opts}`;
+      }
+      ul.appendChild(li);
+    });
+    pr.appendChild(ul);
+    page.appendChild(pr);
   } else {
-    renderHome();
+    // simple "Your turn" for idioms 11+
+    const tr=document.createElement('div');tr.className='wb-section';
+    tr.style.background='#f0fdf4';tr.style.borderRadius='0 0 20px 20px';
+    tr.innerHTML=`<div class="ws-label" style="color:#166534">✏️ Your Turn</div><div class="ws-text" style="color:#374151;font-weight:600">Can you use <em>"${title}"</em> in your own sentence? 😄</div>`;
+    page.appendChild(tr);
   }
-});
 
-// ── BUILD HOME GRID (once) ──────────────────────────────────────────────────
-function buildHome() {
-  const grid = document.getElementById('page-grid');
-  for (let p = 1; p <= TOTAL_PAGES; p++) {
-    const s = (p - 1) * 5;
-    const emojiRow = EMOJIS.slice(s, s + 5).join(' ');
-    const color = COLORS[s % COLORS.length];
-    const btn = document.createElement('button');
-    btn.className = 'page-btn';
-    btn.style.borderTop = `4px solid ${color}`;
-    btn.innerHTML = `
-      <div class="pg-num">Page ${p}</div>
-      <div class="pg-range">Idioms #${s+1}–#${s+5}</div>
-      <div class="pg-emoji">${emojiRow}</div>`;
-    btn.onclick = () => { location.hash = `page-${p}`; };
-    grid.appendChild(btn);
+  wrap.appendChild(page);
+}
+
+function wbMove(d){WBI=Math.max(0,Math.min(4,WBI+d));renderWB();}
+
+// ── FLASHCARD ──
+function startFlash(){FLI=0;renderFL();show('view-flash');}
+function renderFL(){
+  const s=(CW-1)*5,n=s+FLI,[title,meaning,example,emoji]=IDIOMS[n];
+  document.getElementById('flem').textContent=emoji;
+  document.getElementById('fltit').textContent=`"${title}"`;
+  document.getElementById('flmean').textContent=meaning;
+  document.getElementById('flex').textContent=`"${example}"`;
+  document.getElementById('flcard').classList.remove('flipped');
+  const dots=document.getElementById('fldots');dots.innerHTML='';
+  for(let i=0;i<5;i++){const d=document.createElement('div');d.className='fl-dot'+(i===FLI?' on':'');dots.appendChild(d);}
+  document.getElementById('fla-prev').disabled=FLI===0;
+  document.getElementById('fla-next').disabled=FLI===4;
+}
+function flipCard(){document.getElementById('flcard').classList.toggle('flipped');}
+function flMove(d){FLI=Math.max(0,Math.min(4,FLI+d));renderFL();}
+
+// ── QUIZ ──
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function buildQuiz(){
+  const s=(CW-1)*5,week=IDIOMS.slice(s,s+5),others=IDIOMS.filter((_,i)=>i<s||i>=s+5);
+  return shuffle(week.map((id,qi)=>qi%2===0?
+    {emoji:id[3],q:`What does "${id[0]}" mean?`,opts:shuffle([id[1],...shuffle(others).slice(0,3).map(o=>o[1])]),ans:id[1]}:
+    {emoji:id[3],q:`Which idiom means:\n"${id[1]}"`,opts:shuffle([id[0],...shuffle(others).slice(0,3).map(o=>o[0])]),ans:id[0]}
+  ));
+}
+function startQuiz(){QQ=buildQuiz();QA=[];QI=0;renderQ();show('view-quiz');}
+function renderQ(){
+  const q=QQ[QI];
+  const pd=document.getElementById('qprog');pd.innerHTML='';
+  QQ.forEach((_,i)=>{const d=document.createElement('div');d.className='qpd'+(i<QI?(QA[i]?' ok':' no'):i===QI?' cur':'');pd.appendChild(d);});
+  document.getElementById('qnum').textContent=`Question ${QI+1} of 5`;
+  document.getElementById('qem').textContent=q.emoji;
+  document.getElementById('qtxt').textContent=q.q;
+  const opts=document.getElementById('qopts');opts.innerHTML='';
+  q.opts.forEach(opt=>{const b=document.createElement('button');b.className='q-opt';b.textContent=opt;b.onclick=()=>answer(opt,b,q.ans);opts.appendChild(b);});
+  const fb=document.getElementById('qfb');fb.className='q-fb';fb.textContent='';
+  document.getElementById('nxtbtn').className='nxt-btn';
+  document.getElementById('nxtbtn').textContent=QI<4?'Next Question →':'See Results 🎉';
+}
+function answer(chosen,btn,correct){
+  document.querySelectorAll('.q-opt').forEach(b=>b.disabled=true);
+  const ok=chosen===correct;QA.push(ok);
+  btn.classList.add(ok?'cor':'wrg');
+  if(!ok)document.querySelectorAll('.q-opt').forEach(b=>{if(b.textContent===correct)b.classList.add('cor');});
+  const fb=document.getElementById('qfb');
+  fb.textContent=ok?'✅ Correct! Great job!':`❌ Not quite! The answer was: "${correct}"`;
+  fb.className=`q-fb show ${ok?'fb-ok':'fb-no'}`;
+  document.getElementById('nxtbtn').classList.add('show');
+}
+function nextQ(){QI++;QI<5?renderQ():showResult();}
+
+// ── RESULT ──
+function showResult(){
+  const score=QA.filter(Boolean).length,perfect=score===5,ws=S.weeks[CW];
+  ws.tries++;if(score>ws.best)ws.best=score;
+  let badge=null,unlocked=false;
+  if(perfect){
+    ws.completed=true;S.streak++;
+    if(CW<20&&!S.weeks[CW+1].unlocked){S.weeks[CW+1].unlocked=true;unlocked=true;}
+    BADGES.forEach(b=>{if(b.week===CW&&!S.badges.includes(b.id)){S.badges.push(b.id);badge=b;}});
   }
+  saveS();
+  document.getElementById('rem').textContent=perfect?'🎉':score>=3?'💪':'😅';
+  document.getElementById('rtit').textContent=perfect?'Perfect Score!':score>=3?'Good Try!':'Keep Going!';
+  document.getElementById('rsco').textContent=`${score} / 5 correct`;
+  document.getElementById('rmsg').textContent=perfect?`Amazing! Every single one right! 🌟 Week ${CW} is complete!`:`You got ${score} out of 5. You need all 5 to unlock the next week. You've got this! 💪`;
+  document.getElementById('runlock').innerHTML=perfect&&unlocked?`<div class="unlock-box"><div class="ub-t">🔓 Week ${CW+1} Unlocked!</div><div class="ub-s">5 new idioms are ready for you!</div></div>`:'';
+  document.getElementById('rbadge').innerHTML=badge?`<div class="badge-box"><div class="bb-em">${badge.emoji}</div><div class="bb-n">Badge Earned: ${badge.name}!</div></div>`:'';
+  const btns=document.getElementById('rbtns');btns.innerHTML='';
+  if(!perfect){const r=document.createElement('button');r.className='rb rb-pri';r.textContent='🔄 Try Again';r.onclick=startQuiz;btns.appendChild(r);}
+  if(perfect&&CW<20){const nx=document.createElement('button');nx.className='rb rb-pri';nx.textContent=`Go to Week ${CW+1} →`;nx.onclick=()=>openWeek(CW+1);btns.appendChild(nx);}
+  const h=document.createElement('button');h.className='rb rb-sec';h.textContent='🏠 Back to All Weeks';h.onclick=goHome;btns.appendChild(h);
+  if(perfect&&unlocked)confetti();
+  show('view-result');
 }
 
-// ── SHOW HOME ───────────────────────────────────────────────────────────────
-function showHome() {
-  location.hash = '';
-  renderHome();
+function confetti(){
+  const cols=['#f87171','#fb923c','#facc15','#4ade80','#60a5fa','#a78bfa','#f472b6'];
+  for(let i=0;i<60;i++)setTimeout(()=>{
+    const el=document.createElement('div');el.className='cp';
+    el.style.cssText=`left:${Math.random()*100}vw;top:0;background:${cols[Math.floor(Math.random()*7)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s`;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),3000);
+  },i*30);
 }
 
-function renderHome() {
-  document.getElementById('home-view').style.display = 'block';
-  document.getElementById('page-view').style.display = 'none';
-  currentPage = null;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// ── RENDER PAGE ─────────────────────────────────────────────────────────────
-function renderPage(p) {
-  currentPage = p;
-  const start = (p - 1) * 5;
-  const items = IDIOMS.slice(start, start + 5);
-
-  document.getElementById('home-view').style.display = 'none';
-  document.getElementById('page-view').style.display = 'block';
-
-  // progress
-  document.getElementById('progress-fill').style.width = `${(p / TOTAL_PAGES) * 100}%`;
-
-  // header
-  document.getElementById('page-title').textContent = `Page ${p} of ${TOTAL_PAGES}`;
-  document.getElementById('page-subtitle').textContent = `Idioms #${start+1} – #${start+5}`;
-  document.getElementById('page-counter').textContent = `📄 ${p} / ${TOTAL_PAGES}`;
-
-  // nav buttons
-  document.getElementById('btn-prev').disabled = p === 1;
-  document.getElementById('btn-next').disabled = p === TOTAL_PAGES;
-
-  // cards
-  const list = document.getElementById('cards-list');
-  list.innerHTML = '';
-  items.forEach(([title, meaning, example], i) => {
-    const n = start + i;
-    const color = COLORS[n % COLORS.length];
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.style.borderLeftColor = color;
-    card.style.animationDelay = `${i * 0.07}s`;
-    card.innerHTML = `
-      <div class="card-header">
-        <div class="card-badge">${EMOJIS[n % EMOJIS.length]}</div>
-        <div class="card-title-wrap">
-          <span class="card-num">#${n + 1}</span>
-          <div class="card-title">"${title}"</div>
-        </div>
-      </div>
-      <div class="section-label">What it means</div>
-      <div class="meaning-text">${meaning}</div>
-      <div class="example-box">
-        <div class="example-label">Example</div>
-        <div class="example-text">${example}</div>
-      </div>`;
-    list.appendChild(card);
-  });
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// ── NAVIGATION ───────────────────────────────────────────────────────────────
-function changePage(dir) {
-  if (!currentPage) return;
-  const next = currentPage + dir;
-  if (next >= 1 && next <= TOTAL_PAGES) {
-    location.hash = `page-${next}`;
-  }
-}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderHome();
 </script>
 </body>
 </html>
